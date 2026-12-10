@@ -1,4 +1,6 @@
+
 import { useState } from 'react'
+import { usePersistentState } from '../hooks/usePersistentState'
 
 const starterWorkouts = [
   {
@@ -23,7 +25,10 @@ const inputStyle =
   'mt-2 w-full rounded-xl border border-white/10 bg-[#0b100d] px-3 py-3 text-white outline-none focus:border-lime-300'
 
 export default function Workouts() {
-  const [savedWorkouts, setSavedWorkouts] = useState(starterWorkouts)
+  const [savedWorkouts, setSavedWorkouts] = usePersistentState(
+  'vyro-workouts',
+  starterWorkouts,
+)
   const [session, setSession] = useState(null)
   const [showExerciseForm, setShowExerciseForm] = useState(false)
   const [notice, setNotice] = useState('')

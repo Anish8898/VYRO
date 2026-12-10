@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import Workouts from './Components/Workouts'
 import Medications from './Components/Medications'
-
+import { usePersistentState } from './hooks/usePersistentState'
 const tabs = ['Home', 'Food', 'Workouts', 'Meds']
 
 const week = [
@@ -184,7 +184,7 @@ function MealList({ meals, onAdd }) {
 export default function App() {
   const [activeTab, setActiveTab] = useState('Home')
   const [selectedDay, setSelectedDay] = useState(10)
-  const [meals, setMeals] = useState(startingMeals)
+ const [meals, setMeals] = usePersistentState('vyro-meals', startingMeals)
   const [mealForDialog, setMealForDialog] = useState(null)
 
   const totals = getTotals(meals)

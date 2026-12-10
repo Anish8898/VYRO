@@ -1,12 +1,23 @@
 import { useState } from 'react'
+import { usePersistentState } from '../hooks/usePersistentState'
 
 const inputStyle =
   'mt-2 w-full rounded-xl border border-white/10 bg-[#0b100d] px-4 py-3 text-white outline-none focus:border-lime-300'
 
 export default function Medications() {
-  const [medications, setMedications] = useState([
-    { id: 1, name: 'Vitamin D3', dose: '1000 IU', schedule: 'Daily', time: '8:00 AM' },
-  ])
+  const [medications, setMedications] = usePersistentState(
+    'vyro-medications',
+    [
+      {
+        id: 1,
+        name: 'Vitamin D3',
+        dose: '1000 IU',
+        schedule: 'Daily',
+        time: '8:00 AM',
+      },
+    ],
+  )
+
   const [showForm, setShowForm] = useState(false)
   const [form, setForm] = useState({
     name: '',
@@ -21,7 +32,12 @@ export default function Medications() {
 
   function addMedication(event) {
     event.preventDefault()
-    setMedications((current) => [...current, { id: Date.now(), ...form }])
+
+    setMedications((current) => [
+      ...current,
+      { id: Date.now(), ...form },
+    ])
+
     setForm({ name: '', dose: '', schedule: 'Daily', time: '' })
     setShowForm(false)
   }
@@ -66,7 +82,9 @@ export default function Medications() {
           onSubmit={addMedication}
           className="rounded-3xl border border-white/10 bg-[#121a15] p-6"
         >
-          <h2 className="mb-5 text-lg font-semibold">Enter details manually</h2>
+          <h2 className="mb-5 text-lg font-semibold">
+            Enter details manually
+          </h2>
 
           <label className="mb-4 block text-sm text-slate-300">
             Medication name
@@ -127,7 +145,8 @@ export default function Medications() {
       <section className="rounded-3xl border border-white/10 bg-[#121a15] p-6">
         <h2 className="text-lg font-semibold">Add from a label</h2>
         <p className="mt-2 text-sm text-slate-400">
-          Label scanning will be added later. For now, enter medication details manually.
+          Label scanning will be added later. For now, enter medication
+          details manually.
         </p>
       </section>
     </div>
