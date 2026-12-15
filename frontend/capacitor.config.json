@@ -1,5 +1,6 @@
 {
   "appId": "com.anishdasari.vyro",
   "appName": "VYRO",
-  "webDir": "dist"
+  "webDir": "dist",
+  "backgroundColor": "#0b1015"
 }
